@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - منصة العلم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+            <h3>منصة العلم</h3>
+            <span style="font-size:11px;color:var(--text-muted);">لوحة التحكم</span>
+        </div>
+        <div class="nav-item active" data-section="home">
+            <i class="fas fa-home"></i> الرئيسية
+        </div>
+        <div class="nav-item" data-section="live">
+            <i class="fas fa-broadcast-tower"></i> البث المباشر
+        </div>
+        <div class="nav-item" data-section="account">
+            <i class="fas fa-user-circle"></i> الحساب
+        </div>
+        <div class="nav-item" data-section="contact">
+            <i class="fas fa-headset"></i> تواصل معنا
+        </div>
+        <div class="nav-item" data-section="courses">
+            <i class="fas fa-book-open"></i> الكورسات
+        </div>
+        <div class="nav-item" data-section="admin" id="adminNavBtn" style="display:none;">
+            <i class="fas fa-cog"></i> الإعدادات
+            <span class="badge" style="background:#8b5cf6;color:#fff;">مشرف</span>
+        </div>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+
+        <!-- الرئيسية -->
+        <section class="section active" id="section-home">
+            <div class="section-header">
+                <h2><i class="fas fa-hand-peace"></i> أهلاً وسهلاً بك</h2>
+                <p>نتمنى لك تجربة تعليمية ممتعة ومثمرة</p>
+            </div>
+            <div class="card" style="background:linear-gradient(135deg, var(--bg-card), var(--bg-secondary));">
+                <h1 style="font-size:32px;font-weight:900;color:var(--gold-light);">🌟 مرحباً بك في منصة العلم</h1>
+                <p style="color:var(--text-secondary);">منصتك المتكاملة للتعلم عن بُعد</p>
+                <div style="width:100%;height:220px;border-radius:16px;overflow:hidden;margin-top:20px;">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&h=350&fit=crop" 
+                         alt="صورة ترحيبية" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+            </div>
+        </section>
+
+        <!-- البث المباشر -->
+        <section class="section" id="section-live">
+            <div class="section-header">
+                <h2><i class="fas fa-broadcast-tower"></i> البث المباشر</h2>
+            </div>
+            <div id="liveIdInputArea" class="card" style="text-align:center;">
+                <i class="fas fa-key" style="font-size:40px;color:var(--gold);margin-bottom:12px;"></i>
+                <h3>أدخل المعرف (16 رقم)</h3>
+                <input type="text" class="input-field" id="liveIdInput" maxlength="16" 
+                       style="max-width:380px;text-align:center;font-size:20px;letter-spacing:5px;font-family:'Courier New',monospace;margin:12px auto;">
+                <br>
+                <button class="btn btn-gold btn-lg" onclick="validateLiveId()">
+                    <i class="fas fa-check-circle"></i> تحقق من المعرف
+                </button>
+                <p id="liveIdError" style="color:var(--red);margin-top:10px;display:none;"></p>
+            </div>
+            <div id="episodesArea" style="display:none;">
+                <div style="text-align:center;margin:16px 0;">
+                    <span class="id-display" id="displayedLiveId">----</span>
+                    <span style="display:block;color:#34d399;font-size:13px;">✓ معرف صحيح</span>
+                </div>
+                <div id="episodesList"></div>
+                <button class="btn btn-outline btn-sm" onclick="resetLiveId()" style="margin-top:16px;">تغيير المعرف</button>
+            </div>
+        </section>
+
+        <!-- الحساب -->
+        <section class="section" id="section-account">
+            <div class="section-header">
+                <h2><i class="fas fa-user-circle"></i> معلومات الحساب</h2>
+            </div>
+            <div class="card" style="max-width:650px;">
+                <div style="text-align:center;margin-bottom:20px;">
+                    <img src="https://ui-avatars.com/api/?name=User&size=100&background=d4a853&color=1a1a1a&bold=true" 
+                         alt="الصورة الشخصية" id="profileAvatar" style="width:100px;height:100px;border-radius:50%;border:3px solid var(--gold);cursor:pointer;">
+                    <input type="file" id="avatarUpload" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
+                </div>
+                <div style="text-align:center;margin-bottom:16px;">
+                    <span class="id-display" id="accountIdDisplay">----</span>
+                </div>
+                <div style="margin-bottom:12px;">
+                    <label style="font-weight:600;">الاسم الكامل</label>
+                    <input type="text" class="input-field" id="accName">
+                </div>
+                <div style="margin-bottom:12px;">
+                    <label style="font-weight:600;">رقم الهاتف</label>
+                    <input type="text" class="input-field" id="accPhone">
+                </div>
+                <div style="margin-bottom:12px;">
+                    <label style="font-weight:600;">البريد الإلكتروني</label>
+                    <input type="email" class="input-field" id="accEmail">
+                </div>
+                <div style="margin-bottom:12px;">
+                    <label style="font-weight:600;">كلمة السر الحالية</label>
+                    <input type="password" class="input-field" id="accCurrentPassword">
+                </div>
+                <div style="margin-bottom:12px;">
+                    <label style="font-weight:600;">كلمة السر الجديدة</label>
+                    <input type="password" class="input-field" id="accNewPassword">
+                </div>
+                <button class="btn btn-gold" onclick="saveAccountInfo()">حفظ المعلومات</button>
+                <button class="btn btn-accent" onclick="changePassword()" style="margin-right:8px;">تغيير كلمة السر</button>
+                <button class="admin-btn" id="adminSettingsBtn" onclick="showAdminPanel()" style="display:none;margin-right:8px;">
+                    <i class="fas fa-cog"></i> إعدادات المشرف
+                </button>
+                <p id="accountMsg" style="margin-top:12px;display:none;"></p>
+            </div>
+        </section>
+
+        <!-- تواصل معنا -->
+        <section class="section" id="section-contact">
+            <div class="section-header">
+                <h2><i class="fas fa-headset"></i> تواصل معنا</h2>
+            </div>
+            <div class="social-grid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));gap:16px;" id="socialLinksContainer">
+            </div>
+        </section>
+
+        <!-- الكورسات -->
+        <section class="section" id="section-courses">
+            <div class="section-header">
+                <h2><i class="fas fa-book-open"></i> الكورسات</h2>
+            </div>
+            <h3 style="color:#34d399;">🆓 الكورسات المجانية</h3>
+            <div id="freeCoursesList"></div>
+            <h3 style="color:var(--gold-light);margin-top:28px;">💎 الكورسات المدفوعة</h3>
+            <div id="paidCoursesList"></div>
+        </section>
+
+        <!-- الإعدادات (للمشرف فقط) -->
+        <section class="section" id="section-admin">
+            <div class="section-header">
+                <h2><i class="fas fa-cog"></i> إعدادات المشرف</h2>
+            </div>
+            <div class="card" style="margin-bottom:20px;">
+                <h3 style="color:var(--gold-light);">⚙️ إعدادات الموقع</h3>
+                <button class="btn btn-accent" onclick="toggleTheme()" style="margin:8px;">
+                    <i class="fas fa-moon"></i> تغيير الوضع (ليلي/نهاري)
+                </button>
+                <button class="btn btn-gold" onclick="changePrimaryColor()" style="margin:8px;">
+                    <i class="fas fa-palette"></i> تغيير اللون الذهبي
+                </button>
+                <div style="margin-top:12px;">
+                    <label>اللون الأساسي:</label>
+                    <input type="color" id="primaryColorPicker" value="#d4a853" onchange="updatePrimaryColor(this.value)">
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:20px;">
+                <h3 style="color:var(--gold-light);">📋 إدارة المعرفات (100 معرف)</h3>
+                <div style="overflow-x:auto;">
+                    <table id="idsTable">
+                        <thead>
+                            <tr>
+                                <th>الرقم</th>
+                                <th>المعرف (ID)</th>
+                                <th>كلمة السر</th>
+                                <th>الاسم</th>
+                                <th>تعديل الاسم</th>
+                            </tr>
+                        </thead>
+                        <tbody id="idsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:20px;">
+                <h3 style="color:var(--gold-light);">📺 إدارة الحلقات</h3>
+                <div id="episodesAdminList"></div>
+                <button class="btn btn-green btn-sm" onclick="addNewEpisode()" style="margin-top:12px;">+ إضافة حلقة</button>
+            </div>
+
+            <div class="card" style="margin-bottom:20px;">
+                <h3 style="color:var(--gold-light);">📚 إدارة الكورسات</h3>
+                <h4 style="color:#34d399;">الكورسات المجانية</h4>
+                <div id="freeCoursesAdminList"></div>
+                <button class="btn btn-green btn-sm" onclick="addFreeCourse()">+ إضافة كورس مجاني</button>
+                <h4 style="color:var(--gold-light);margin-top:16px;">الكورسات المدفوعة</h4>
+                <div id="paidCoursesAdminList"></div>
+                <button class="btn btn-green btn-sm" onclick="addPaidCourse()">+ إضافة كورس مدفوع</button>
+            </div>
+
+            <div class="card">
+                <h3 style="color:var(--gold-light);">🔗 إدارة روابط التواصل</h3>
+                <div id="socialLinksAdmin"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- مودال الزوم -->
+    <div class="modal-overlay" id="zoomModal" style="display:none;">
+        <div class="modal-box">
+            <h3 style="color:var(--gold-light);">🎥 رابط الحلقة</h3>
+            <p id="zoomModalEpisodeTitle"></p>
+            <img src="https://images.unsplash.com/photo-1610484826967-09c5720778c7?w=300&h=300&fit=crop" 
+                 alt="صورة" style="width:140px;height:140px;border-radius:16px;margin:12px auto;">
+            <div id="zoomPasswordArea" style="display:none;">
+                <label style="font-weight:700;color:var(--gold-light);">🔐 أدخل كلمة السر</label>
+                <input type="password" class="input-field" id="zoomPasswordInput" 
+                       style="text-align:center;max-width:280px;margin:8px auto;">
+                <p style="color:var(--text-muted);font-size:11px;">⚠️ كلمة السر تستخدم مرة واحدة فقط</p>
+                <p id="zoomPasswordError" style="color:var(--red);font-size:12px;display:none;"></p>
+            </div>
+            <button class="btn btn-green btn-lg" onclick="enterZoomRoom()">ادخل الحلقة</button>
+            <button class="btn btn-outline" onclick="closeZoomModal()">إلغاء</button>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+ <script src="script.js"></script>
+</body>
+</html>
